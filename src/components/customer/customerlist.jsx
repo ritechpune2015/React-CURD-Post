@@ -16,6 +16,15 @@ export function CustomerListComponent() {
       });
   }, []);
 
+  const handleDelete = (id) => {
+    api
+      .delete(`customerAPI/${id}`)
+      .then((resp) => {
+        alert(resp.data);
+        setCustomer(customers.filter((p) => p.customerID != id));
+      })
+      .catch((err) => alert(JSON.stringify(err)));
+  };
   return (
     <>
       <h2> Customer List </h2>
@@ -33,13 +42,24 @@ export function CustomerListComponent() {
         </thead>
         <tbody>
           {customers.map((row) => (
-            <tr>
+            <tr key={row.customerID}>
               <td> {row.customerID} </td>
               <td> {row.customerName} </td>
               <td> {row.mobileNo} </td>
               <td> {row.emailID} </td>
               <td> {row.address} </td>
               <td> {row.creditLimit}</td>
+              <td>
+                <Link to={`/edit/${row.customerID}`}> Edit </Link>
+                ||
+                <Link to="/newedit" state={row}>
+                  New Edit
+                </Link>
+                ||
+                <a href="#" onClick={() => handleDelete(row.customerID)}>
+                  Delete
+                </a>
+              </td>
             </tr>
           ))}
         </tbody>
